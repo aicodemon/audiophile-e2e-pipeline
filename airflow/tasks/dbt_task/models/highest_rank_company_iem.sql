@@ -13,7 +13,8 @@ company AS (
 final AS (
     SELECT
         company.company_name,
-        AVG(mapped_ranks.rank_value)
+        AVG(mapped_ranks.rank_value) AS average_rating,
+        COUNT(company.company_name) AS number_of_products
     FROM
         inearmonitor,
         mapped_ranks,
